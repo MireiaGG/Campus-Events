@@ -1,0 +1,48 @@
+### EVENTOS
+
+### Obtener todos los eventos
+GET http://localhost:8080/api/events
+Accept: application/json
+
+### Crear un evento
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "title": "Taller de Java",
+  "description": "Introducción a Spring Boot",
+  "location": "Aula 101",
+  "startDateTime": "2027-01-15T10:00:00",
+  "endDateTime": "2027-01-15T12:00:00",
+  "status": "PLANNED"
+}
+
+### PARTICIPANTES
+
+### Obtener todos los participantes
+GET http://localhost:8080/api/participants
+Accept: application/json
+
+### Crear un participante
+POST http://localhost:8080/api/participants
+Content-Type: application/json
+
+{
+  "name": "Carlos García",
+  "email": "carlos@gmail.com"
+}
+
+### INSCRIPCIONES
+
+### Obtener todas las inscripciones
+GET http://localhost:8080/api/registrations
+Accept: application/json
+
+### Crear una inscripción
+POST http://localhost:8080/api/registrations
+Content-Type: application/json
+
+{
+  "eventId": 1,
+  "participantId": 1
+}

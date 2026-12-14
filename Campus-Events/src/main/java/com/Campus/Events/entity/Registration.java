@@ -3,10 +3,17 @@ package com.Campus.Events.entity;
 
 import com.Campus.Events.enums.RegistrationStatus;
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Entity
-@Table(name = "registrations")
+@Table(
+        name = "registrations",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        columnNames = {"event_id", "participant_id"}
+                )
+        }
+)
 public class Registration {
 
     @Id
@@ -22,7 +29,7 @@ public class Registration {
     private Participant participant;
 
     @Column(nullable = false)
-    private LocalDateTime registrationDate;
+    private LocalDate registrationDate;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -32,7 +39,7 @@ public class Registration {
     }
 
     public Registration(Event event, Participant participant,
-                        LocalDateTime registrationDate,
+                        LocalDate registrationDate,
                         RegistrationStatus status) {
         this.event = event;
         this.participant = participant;
@@ -64,11 +71,11 @@ public class Registration {
         this.participant = participant;
     }
 
-    public LocalDateTime getRegistrationDate() {
+    public LocalDate getRegistrationDate() {
         return registrationDate;
     }
 
-    public void setRegistrationDate(LocalDateTime registrationDate) {
+    public void setRegistrationDate(LocalDate registrationDate) {
         this.registrationDate = registrationDate;
     }
 

@@ -8,7 +8,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class RegistrationMapper {
 
-    // Convertir Registration en RegistrationDTO
     public RegistrationDTO toDTO(Registration registration) {
 
         if (registration == null) {
@@ -23,5 +22,4 @@ public class RegistrationMapper {
                 registration.getStatus()
         );
     }
-
 }

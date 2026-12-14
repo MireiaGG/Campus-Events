@@ -2,21 +2,21 @@
 package com.Campus.Events.dto;
 
 import com.Campus.Events.enums.RegistrationStatus;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public class RegistrationDTO {
 
     private Long id;
     private Long eventId;
     private Long participantId;
-    private LocalDateTime registrationDate;
+    private LocalDate registrationDate;
     private RegistrationStatus status;
 
     public RegistrationDTO() {
     }
 
     public RegistrationDTO(Long id, Long eventId, Long participantId,
-                           LocalDateTime registrationDate,
+                           LocalDate registrationDate,
                            RegistrationStatus status) {
         this.id = id;
         this.eventId = eventId;
@@ -49,11 +49,11 @@ public class RegistrationDTO {
         this.participantId = participantId;
     }
 
-    public LocalDateTime getRegistrationDate() {
+    public LocalDate getRegistrationDate() {
         return registrationDate;
     }
 
-    public void setRegistrationDate(LocalDateTime registrationDate) {
+    public void setRegistrationDate(LocalDate registrationDate) {
         this.registrationDate = registrationDate;
     }
 
